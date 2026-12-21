@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Srisai Chippada — Full-Stack & AI Software Engineer</title>
+  <meta name="description" content="Portfolio of Ashish Srisai Chippada — Full-Stack Software Engineer specializing in C#, ASP.NET Core, Angular, MS SQL Server, and AI/Computer Vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0e1525;
+      --bg-card: rgba(17, 25, 43, 0.78);
+      --bg-card-solid: #11192b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.12);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(650px circle at 88% 18%, rgba(129, 140, 248, 0.10), transparent 60%),
+        radial-gradient(500px circle at 50% 85%, rgba(16, 185, 129, 0.06), transparent 60%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .navbar { background: rgba(248, 250, 252, 0.85); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .mobile-toggle { display: none; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 18px;
+      min-height: 28px;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .quick-contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: all 0.2s ease;
+    }
+    .quick-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Terminal Card */
+    .terminal-card {
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      color: #e2e8f0;
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+    .terminal-body {
+      padding: 18px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+    .t-key { color: #38bdf8; }
+    .t-str { color: #34d399; }
+    .t-num { color: #fbbf24; }
+    .t-muted { color: #64748b; }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 0 64px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+    .metric-val {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .metric-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headers */
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 0.96rem;
+    }
+
+    /* Experience Timeline */
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+    .exp-card:hover { border-color: var(--border-hover); }
+    .exp-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .exp-role { font-size: 1.25rem; font-weight: 700; }
+    .exp-company { color: var(--accent); font-weight: 600; font-size: 1rem; }
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .exp-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .exp-list li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .exp-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.06);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .tech-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Flagship Timetable Interactive Showcase */
+    .showcase-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+    .showcase-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .showcase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 28px;
+      background: rgba(148, 163, 184, 0.04);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+    .tab-btn.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .showcase-body { padding: 24px 28px; }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Interactive JNTU Mockups */
+    .jntu-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.86rem;
+    }
+    .jntu-topbar {
+      background: linear-gradient(90deg, #06b6d4, #67e8f9);
+      color: #082f49;
+      padding: 12px 18px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .jntu-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+      padding: 18px;
+      background: #f8fafc;
+    }
+    .jntu-form {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .jntu-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .jntu-field select, .jntu-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      background: #fff;
+      color: #0f172a;
+    }
+    .jntu-grid-wrap { overflow-x: auto; }
+    .jntu-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      min-width: 640px;
+    }
+    .jntu-table th {
+      background: #00bcd4;
+      color: #fff;
+      padding: 10px 8px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .jntu-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.75rem;
+      vertical-align: middle;
+    }
+    .slot-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 4px;
+      border-radius: 5px;
+      background: #2196f3;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .slot-btn:hover { background: #1976d2; }
+    .lunch-cell {
+      background: #f1f5f9;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #334155;
+    }
+    .conflict-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Swagger Mockup */
+    .swagger-wrap {
+      background: #fafafa;
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .swagger-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .oas-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #65a30d;
+      color: #fff;
+      font-weight: 700;
+    }
+    .sw-endpoint {
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+    .sw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .sw-head.post { background: rgba(73, 204, 144, 0.12); border-left: 4px solid #49cc90; }
+    .sw-head.get { background: rgba(97, 175, 254, 0.12); border-left: 4px solid #61affe; }
+    .sw-method {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      color: #fff;
+      min-width: 58px;
+      text-align: center;
+    }
+    .sw-method.post { background: #49cc90; }
+    .sw-method.get { background: #61affe; }
+    .sw-path { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; flex: 1; }
+    .sw-body {
+      display: none;
+      padding: 12px 14px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .sw-body.open { display: block; }
+    .sw-res {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+    }
+
+    /* SQL Viewer */
+    .sql-viewer {
+      background: #0b1120;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .sql-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .sql-code {
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .sql-kw { color: #38bdf8; font-weight: 600; }
+    .sql-str { color: #f87171; }
+    .sql-cm { color: #64748b; }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .project-title { font-size: 1.2rem; font-weight: 700; }
+    .project-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .project-link-pill:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Skills Interactive Filter */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: all 0.25s ease;
+    }
+    .skill-box.dimmed { opacity: 0.32; transform: scale(0.98); }
+    .skill-box.highlighted { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-glow); }
+    .skill-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Education & Certs */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+    }
+    .contact-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+    .contact-link-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+    }
+
+    /* Command Palette & Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .cmd-box {
+      width: min(560px, 100%);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cmd-input {
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .cmd-list { max-height: 320px; overflow-y: auto; padding: 8px; }
+    .cmd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .cmd-item:hover { background: var(--accent-glow); color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 300;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .jntu-layout { grid-template-columns: 1fr; }
+      .projects-grid, .skills-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--bg-card-solid);
+        padding: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-flex; }
+      .kbd { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AC</span>
+        <span>Ashish Srisai Chippada</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#experience">Experience</a>
+        <a href="#timetable-showcase">Timetable Demo</a>
+        <a href="#projects">AI Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="cmdBtn" title="Quick Command Palette">
+          <span>Search</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme">☀️</button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Open to Full-Stack & AI/ML Software Engineering Roles · Lone Tree, CO
+        </div>
+        <h1>
+          Building Scalable <span class="gradient-text">Full-Stack</span> & <span class="gradient-text">AI Automation</span> Systems.
+        </h1>
+        <div class="hero-role" id="typewriter"></div>
+        <p class="hero-summary">
+          Full-Stack Software Engineer specializing in <strong>C#, ASP.NET Core, Angular, and MS SQL Server</strong>, with hands-on experience delivering production enterprise software, REST APIs, CI/CD pipelines, and real-time computer vision & ML applications.
+        </p>
+
+        <div class="cta-row">
+          <a href="#timetable-showcase" class="btn-primary">Explore Timetable System ↓</a>
+          <a href="https://www.linkedin.com/in/ashish-chippada/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            LinkedIn Profile ↗
+          </a>
+          <a href="https://github.com/AshishsCH" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            GitHub ↗
+          </a>
+        </div>
+
+        <div class="quick-contact-strip">
+          <a href="mailto:ashishchippada@gmail.com" class="quick-chip">✉ ashishchippada@gmail.com</a>
+          <a href="tel:+17205858832" class="quick-chip">📞 +1 720 585 8832</a>
+          <button class="quick-chip" onclick="copyText('ashishchippada@gmail.com', 'Email copied!')">📋 Copy Email</button>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <span>ashish-profile.json</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-muted">// Software Engineer & AI Builder</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Ashish Srisai Chippada"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Lone Tree, Colorado"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"education"</span>: <span class="t-str">"B.S. Computer Science (2026)"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"coreStack"</span>: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"C# / ASP.NET Core"</span>, <span class="t-str">"Angular / TypeScript"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"MS SQL Server"</span>, <span class="t-str">"Python / PyTorch / OpenCV"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"cloudDevOps"</span>: [<span class="t-str">"AWS"</span>, <span class="t-str">"Azure"</span>, <span class="t-str">"Docker"</span>, <span class="t-str">"Jenkins"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"productionImpact"</span>: <span class="t-num">"76% manual effort saved"</span></div>
+          <div>}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">76%</div>
+        <div class="metric-label">Reduction in manual timetable scheduling across JNTU faculties</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">92%</div>
+        <div class="metric-label">YOLOv5 structural crack detection accuracy on live drone footage</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">89%</div>
+        <div class="metric-label">CNN/LSTM anomaly detection accuracy, cutting response time 60%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">4-Person</div>
+        <div class="metric-label">Workflow automated via AI layer in VervePOS C#/.NET platform</div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">01 / Experience</div>
+          <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <p class="section-sub">Delivering production APIs, AI automation layers, authentication, and CI/CD pipelines.</p>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Jr Software Engineer</div>
+            <div class="exp-company">VervePOS</div>
+          </div>
+          <span class="exp-date">Jun 2025 – Jul 2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Engineered an AI-powered automation layer within a <strong>C# / .NET</strong> point-of-sale platform to automate reorder recommendations, sales reporting, and product tagging—streamlining workflows previously handled by a four-person team.</li>
+          <li>Designed and shipped <strong>REST APIs</strong> and <strong>MS SQL Server stored procedures</strong> powering sales, inventory, and product-tracking features used in daily store transactions.</li>
+          <li>Implemented <strong>JWT token-based authentication</strong> across the Angular and ASP.NET Core stack.</li>
+          <li>Partnered directly with stakeholders to convert requirements into shipped features, owning each from design through testing and debugging.</li>
+          <li>Containerized services with <strong>Docker</strong> and automated builds/deployments through <strong>Jenkins CI/CD</strong> pipelines on AWS.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tech-tag">Angular</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">ASP.NET Core (C#)</span>
+          <span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">MS SQL Server</span>
+          <span class="tech-tag">JWT Auth</span>
+          <span class="tech-tag">AWS</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Jenkins</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Project Interactive Showcase -->
+    <section id="timetable-showcase">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">02 / Flagship Production System</div>
+          <h2 class="section-title">JNTU Intelligent Timetable Scheduler</h2>
+        </div>
+        <p class="section-sub">
+          Interactive walkthrough of the 4 system layers from my deployed university platform—click tabs and execute endpoints below.
+        </p>
+      </div>
+
+      <div class="showcase-shell">
+        <div class="showcase-header">
+          <div>
+            <h3 style="font-size:1.25rem; margin-bottom:6px;">Rule-Based AI Conflict-Free Scheduling Platform</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; max-width:740px;">
+              Actively adopted by <strong>Jawaharlal Nehru Technological University Hyderabad (JNTUH)</strong> to generate conflict-free weekly timetables across faculties, rooms, and departments—achieving a <strong>76% reduction</strong> in manual scheduling effort.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Angular</span>
+            <span class="tech-tag">ASP.NET Core</span>
+            <span class="tech-tag">Swagger OAS3</span>
+            <span class="tech-tag">MS SQL Server</span>
+            <span class="tech-tag">AWS</span>
+          </div>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tab-grid">📅 1. Weekly Timetable UI</button>
+          <button class="tab-btn" data-tab="tab-subjects">📚 2. Course Subjects Mapper</button>
+          <button class="tab-btn" data-tab="tab-swagger">⚡ 3. Swagger REST APIs</button>
+          <button class="tab-btn" data-tab="tab-sql">🗄️ 4. MS SQL Server DB</button>
+        </div>
+
+        <div class="showcase-body">
+          <!-- Tab 1: Weekly Timetable UI -->
+          <div class="tab-panel active" id="tab-grid">
+            <div class="jntu-frame">
+              <div class="jntu-topbar">
+                <span>🎓 Jawaharlal Nehru Technological University Hyderabad — Weekly Timetable</span>
+                <button onclick="runConflictCheck()" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:0.78rem; font-weight:600;">
+                  ▶ Run AI Conflict Check
+                </button>
+              </div>
+              <div class="jntu-layout">
+                <div class="jntu-form">
+                  <div class="jntu-field">
+                    <label>Course</label>
+                    <select id="ttCourse" onchange="updateGridHeader()">
+                      <option>CSE REG</option>
+                      <option>CSE AI/ML</option>
+                      <option>IT REG</option>
+                    </select>
+                  </div>
+                  <div class="jntu-field">
+                    <label>Batches</label>
+                    <select><option>2022-23</option><option>2023-24</option></select>
+                  </div>
+                  <div class="jntu-field">
+                    <label>Year / Semester</label>
+                    <input value="4th Year · Sem I" readonly />
+                  </div>
+                  <div class="jntu-field">
+                    <label>Room</label>
+                    <input id="ttRoom" value="401" oninput="updateGridHeader()" />
+                  </div>
+                  <div class="jntu-field">
+                    <label>Date Window</label>
+                    <input value="04-08-2025 to 21-11-2025" readonly />
+                  </div>
+                  <div class="jntu-field">
+                    <label>Lunch Time</label>
+                    <input value="12:30 to 13:15" readonly />
+                  </div>
+                </div>
+
+                <div class="jntu-grid-wrap">
+                  <table class="jntu-table">
+                    <thead>
+                      <tr>
+                        <th>Day</th>
+                        <th>Class 1</th>
+                        <th>Class 2</th>
+                        <th>Lunch</th>
+                        <th>Class 3</th>
+                        <th>Class 4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Monday</strong></td>
+                        <td>
+                          10:00:00 - 11:30:00<br><strong>CS705PC</strong><br>Dr. K.P. Supreethi
+                          <button class="slot-btn" onclick="inspectSlot('Monday Class 1: CS705PC · Dr. K.P. Supreethi')">✎ Inspect</button>
+                        </td>
+                        <td>
+                          11:30:00 - 13:00:00<br><strong>CS604PC</strong><br>Dr. B. Kranthi Kiran
+                          <button class="slot-btn" onclick="inspectSlot('Monday Class 2: CS604PC · Dr. B. Kranthi Kiran')">✎ Inspect</button>
+                        </td>
+                        <td rowspan="4" class="lunch-cell">LUNCH<br><span style="font-size:0.68rem; font-weight:500;">12:30–13:15</span></td>
+                        <td>
+                          14:00:00 - 15:30:00<br><strong>CS603PC</strong><br>Sharath babu
+                          <button class="slot-btn" onclick="inspectSlot('Monday Class 3: CS603PC · Sharath babu')">✎ Inspect</button>
+                        </td>
+                        <td>
+                          16:00:00 - 17:00:00<br><strong>CS705PC</strong><br>Ms. P. Anusha
+                          <button class="slot-btn" onclick="inspectSlot('Monday Class 4: CS705PC · Ms. P. Anusha')">✎ Inspect</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Tuesday</strong></td>
+                        <td><strong>CS701PC (CNS)</strong><br>Room <span class="room-ref">401</span><button class="slot-btn" onclick="inspectSlot('Tuesday Class 1: CS701PC (CNS) · Validated')">✎ Inspect</button></td>
+                        <td><strong>CS702PC (Compiler)</strong><br>Room <span class="room-ref">401</span><button class="slot-btn" onclick="inspectSlot('Tuesday Class 2: CS702PC · Validated')">✎ Inspect</button></td>
+                        <td><strong>CS602PC (FLAT)</strong><br>Room <span class="room-ref">401</span><button class="slot-btn" onclick="inspectSlot('Tuesday Class 3: CS602PC · Validated')">✎ Inspect</button></td>
+                        <td><strong>CS703PC (CNS-LAB)</strong><br>Lab Block<button class="slot-btn" onclick="inspectSlot('Tuesday Class 4: CS703PC Lab · Validated')">✎ Inspect</button></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Wednesday</strong></td>
+                        <td><strong>CS603PC (AI)</strong><br>Sharath babu<button class="slot-btn" onclick="inspectSlot('Wednesday Class 1: CS603PC AI · Validated')">✎ Inspect</button></td>
+                        <td><strong>CS604PC (ML LAB)</strong><br>Dr. B. Kranthi Kiran<button class="slot-btn" onclick="inspectSlot('Wednesday Class 2: CS604PC ML Lab · Validated')">✎ Inspect</button></td>
+                        <td><strong>CS705PC</strong><br>Dr. K.P. Supreethi<button class="slot-btn" onclick="inspectSlot('Wednesday Class 3: CS705PC · Validated')">✎ Inspect</button></td>
+                        <td><strong>Seminar / Mentorship</strong><br>Ms. P. Anusha<button class="slot-btn" onclick="inspectSlot('Wednesday Class 4: Mentorship · Validated')">✎ Inspect</button></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Thursday – Sat</strong></td>
+                        <td colspan="2" style="color:#475569;">Automated faculty/room conflict resolution active across remaining slots</td>
+                        <td colspan="2" style="color:#475569;">Zero double-bookings detected for <span id="courseRef">CSE REG</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="conflict-banner" id="conflictResult">
+                    <span>✅ <strong>Rule-Based Validator Ready:</strong> Click "Run AI Conflict Check" or any slot to inspect validation rules.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Course Subjects Mapper -->
+          <div class="tab-panel" id="tab-subjects">
+            <div class="jntu-frame">
+              <div class="jntu-topbar">
+                <span>📘 JNTUH — COURSE SUBJECTS MAPPER</span>
+                <span>Syllabus: R22 · Course: CSE REG · Year 4 · Sem 1</span>
+              </div>
+              <div style="padding:18px; background:#f8fafc;">
+                <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+                  <input id="subjectFilter" oninput="filterSubjects()" placeholder="🔍 Filter by Subject Code or Title (e.g., CS701PC, ML LAB)..." style="flex:1; min-width:240px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px;" />
+                </div>
+                <table class="jntu-table" id="subjectsTable" style="min-width:100%;">
+                  <thead>
+                    <tr>
+                      <th>SUBJECT CODE</th>
+                      <th>TITLE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>CS603PC</strong></td><td>Artificial Intelligence</td><td>Mapped to R22 / CSE REG</td></tr>
+                    <tr><td><strong>CS701PC</strong></td><td>CNS (Cryptography & Network Security)</td><td>Mapped to R22 / CSE REG</td></tr>
+                    <tr><td><strong>CS703PC</strong></td><td>CNS-LAB</td><td>Mapped to R22 / CSE REG</td></tr>
+                    <tr><td><strong>CS702PC</strong></td><td>Compiler Design</td><td>Mapped to R22 / CSE REG</td></tr>
+                    <tr><td><strong>CS602PC</strong></td><td>FLAT (Formal Languages & Automata)</td><td>Mapped to R22 / CSE REG</td></tr>
+                    <tr><td><strong>CS604PC</strong></td><td>ML LAB</td><td>Mapped to R22 / CSE REG</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Swagger REST API -->
+          <div class="tab-panel" id="tab-swagger">
+            <div class="swagger-wrap">
+              <div class="swagger-title">
+                <span>AngularApijntu_3</span>
+                <span class="oas-badge">1.0 OAS3</span>
+                <span style="font-size:0.78rem; color:#64748b; font-weight:500;">ASP.NET Core Web API</span>
+              </div>
+
+              <div class="sw-endpoint">
+                <div class="sw-head post" onclick="toggleSwagger(this)">
+                  <span class="sw-method post">POST</span>
+                  <span class="sw-path">/api/AutoGenerateTimetable/GenerateTimetable</span>
+                  <span style="font-size:0.78rem; color:#475569;">Click to test ▾</span>
+                </div>
+                <div class="sw-body">
+                  <button onclick="execSwagger('res1')" style="background:#0284c7; color:#fff; padding:6px 14px; border-radius:6px; font-size:0.78rem; font-weight:600;">Execute Endpoint</button>
+                  <div class="sw-res" id="res1" style="display:none;">200 OK — {
+  "status": "Success",
+  "course": "CSE REG",
+  "room": "401",
+  "conflictsDetected": 0,
+  "generatedSlots": 24,
+  "effortSaved": "76%"
+}</div>
+                </div>
+              </div>
+
+              <div class="sw-endpoint">
+                <div class="sw-head get" onclick="toggleSwagger(this)">
+                  <span class="sw-method get">GET</span>
+                  <span class="sw-path">/api/BatchCourse/GetBatchCourseSubjects</span>
+                  <span style="font-size:0.78rem; color:#475569;">Click to test ▾</span>
+                </div>
+                <div class="sw-body">
+                  <button onclick="execSwagger('res2')" style="background:#0284c7; color:#fff; padding:6px 14px; border-radius:6px; font-size:0.78rem; font-weight:600;">Execute Endpoint</button>
+                  <div class="sw-res" id="res2" style="display:none;">200 OK — [
+  { "code": "CS603PC", "title": "Artificial Intelligence" },
+  { "code": "CS701PC", "title": "CNS" },
+  { "code": "CS702PC", "title": "Compiler Design" },
+  { "code": "CS604PC", "title": "ML LAB" }
+]</div>
+                </div>
+              </div>
+
+              <div class="sw-endpoint">
+                <div class="sw-head post" onclick="toggleSwagger(this)">
+                  <span class="sw-method post">POST</span>
+                  <span class="sw-path">/api/Batches/SpInUpBatches</span>
+                  <span style="font-size:0.78rem; color:#475569;">Click to test ▾</span>
+                </div>
+                <div class="sw-body">
+                  <button onclick="execSwagger('res3')" style="background:#0284c7; color:#fff; padding:6px 14px; border-radius:6px; font-size:0.78rem; font-weight:600;">Execute Endpoint</button>
+                  <div class="sw-res" id="res3" style="display:none;">200 OK — { "storedProcedure": "SpInUpBatches", "batch": "2022-23", "rowsAffected": 1 }</div>
+                </div>
+              </div>
+
+              <div class="sw-endpoint">
+                <div class="sw-head get" onclick="toggleSwagger(this)">
+                  <span class="sw-method get">GET</span>
+                  <span class="sw-path">/api/Courses/GetCoursedata</span>
+                  <span style="font-size:0.78rem; color:#475569;">Click to test ▾</span>
+                </div>
+                <div class="sw-body">
+                  <button onclick="execSwagger('res4')" style="background:#0284c7; color:#fff; padding:6px 14px; border-radius:6px; font-size:0.78rem; font-weight:600;">Execute Endpoint</button>
+                  <div class="sw-res" id="res4" style="display:none;">200 OK — [ { "courseId": 1, "courseName": "CSE REG", "syllabus": "R22" } ]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: MS SQL Server -->
+          <div class="tab-panel" id="tab-sql">
+            <div class="sql-viewer">
+              <div class="sql-bar">
+                <span>SQLQuery1.sql — ASHISHCH-LENOVO\SQLEXPRESS.AshishJNTU</span>
+                <button onclick="copyText('USE [master] CREATE DATABASE [AshishJNTU]...', 'SQL script snippet copied!')" style="color:#38bdf8; font-size:0.76rem;">📋 Copy SQL</button>
+              </div>
+              <pre class="sql-code"><span class="sql-kw">USE</span> [master]
+<span class="sql-kw">GO</span>
+<span class="sql-cm">/****** Object: Database [AshishJNTU] — Production Relational Schema ******/</span>
+<span class="sql-kw">CREATE DATABASE</span> [AshishJNTU]
+ <span class="sql-kw">CONTAINMENT</span> = NONE
+ <span class="sql-kw">ON PRIMARY</span>
+( <span class="sql-kw">NAME</span> = <span class="sql-str">N'AshishJNTU'</span>, <span class="sql-kw">SIZE</span> = 8192KB, <span class="sql-kw">MAXSIZE</span> = UNLIMITED )
+ <span class="sql-kw">LOG ON</span>
+( <span class="sql-kw">NAME</span> = <span class="sql-str">N'AshishJNTU_log'</span>, <span class="sql-kw">SIZE</span> = 8192KB, <span class="sql-kw">MAXSIZE</span> = 2048GB )
+<span class="sql-kw">GO</span>
+<span class="sql-kw">ALTER DATABASE</span> [AshishJNTU] <span class="sql-kw">SET COMPATIBILITY_LEVEL</span> = 140
+<span class="sql-kw">GO</span>
+<span class="sql-cm">-- Stored Procedures Powering Scheduling & Conflict Validation:</span>
+<span class="sql-cm">-- [dbo].[SpInUpBatches], [dbo].[SpGetBatches], [dbo].[GetBatchCourseSubjects], [dbo].[AutoGenerateTimetable]</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI & Computer Vision Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">03 / AI & Computer Vision Projects</div>
+          <h2 class="section-title">Featured Engineering Projects</h2>
+        </div>
+        <p class="section-sub">Click any live demo or GitHub badge to jump directly to the deployed application or source repository.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-title">AI Crowd Monitoring & Anomaly Detection</h3>
+              <a href="https://crowdshield-ai.onrender.com" target="_blank" rel="noopener noreferrer" class="project-link-pill">
+                Live App ↗
+              </a>
+            </div>
+            <ul class="exp-list">
+              <li>Engineered real-time surveillance using <strong>CNN-based crowd density estimation</strong> and <strong>RNN/LSTM</strong> sequential behavior analysis.</li>
+              <li>Achieved <strong>89% risk detection accuracy</strong> with automated anomaly alerting, cutting emergency response times by <strong>60%</strong>.</li>
+              <li>Built an interactive monitoring dashboard visualizing crowd density trends and live anomaly alerts.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">OpenCV</span>
+            <span class="tech-tag">TensorFlow</span>
+            <span class="tech-tag">CNN</span>
+            <span class="tech-tag">RNN / LSTM</span>
+            <span class="tech-tag">NumPy</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-title">Construction Crack Detection (YOLOv5)</h3>
+              <a href="https://github.com/AshishsCH/crackdetector" target="_blank" rel="noopener noreferrer" class="project-link-pill">
+                GitHub Repo ↗
+              </a>
+            </div>
+            <ul class="exp-list">
+              <li>Fine-tuned <strong>YOLOv5</strong> on domain-specific structural construction imagery, achieving <strong>92% detection accuracy</strong> on real-time drone footage.</li>
+              <li>Cut manual structural inspection effort by <strong>65%</strong> using OpenCV-powered visualization pipelines to annotate cracks in live video feeds.</li>
+              <li>Designed automated reporting workflows for reliable infrastructure safety inspections.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">YOLOv5</span>
+            <span class="tech-tag">PyTorch</span>
+            <span class="tech-tag">OpenCV</span>
+            <span class="tech-tag">NumPy</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">04 / Technical Stack</div>
+          <h2 class="section-title">Interactive Skills Matrix</h2>
+        </div>
+        <p class="section-sub">Filter by domain to highlight relevant capabilities across full-stack, cloud, and AI engineering.</p>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All Skills</button>
+        <button class="filter-pill" data-filter="backend">Backend & APIs</button>
+        <button class="filter-pill" data-filter="frontend">Frontend</button>
+        <button class="filter-pill" data-filter="ai">AI & Computer Vision</button>
+        <button class="filter-pill" data-filter="cloud">Cloud, Data & DevOps</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box" data-cat="backend frontend">
+          <h3>💻 Languages</h3>
+          <div class="tag-row">
+            <span class="tech-tag">C#</span><span class="tech-tag">Python</span><span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">JavaScript</span><span class="tech-tag">SQL</span><span class="tech-tag">C++</span>
+            <span class="tech-tag">C</span><span class="tech-tag">Rust</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-box" data-cat="backend frontend">
+          <h3>⚡ Frameworks & Integration</h3>
+          <div class="tag-row">
+            <span class="tech-tag">ASP.NET Core</span><span class="tech-tag">Angular</span><span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">Swagger OAS3</span><span class="tech-tag">API Integration</span><span class="tech-tag">Workflow Automation</span>
+            <span class="tech-tag">Microservices</span><span class="tech-tag">JSON / JWT</span>
+          </div>
+        </div>
+
+        <div class="skill-box" data-cat="cloud">
+          <h3>☁️ Cloud, Data & DevOps</h3>
+          <div class="tag-row">
+            <span class="tech-tag">MS SQL Server</span><span class="tech-tag">Stored Procedures</span><span class="tech-tag">Database Design</span>
+            <span class="tech-tag">AWS</span><span class="tech-tag">Azure</span><span class="tech-tag">Docker</span>
+            <span class="tech-tag">Jenkins CI/CD</span><span class="tech-tag">Git / GitHub</span><span class="tech-tag">Unit Testing</span>
+          </div>
+        </div>
+
+        <div class="skill-box" data-cat="ai">
+          <h3>🤖 AI & Computer Vision</h3>
+          <div class="tag-row">
+            <span class="tech-tag">TensorFlow</span><span class="tech-tag">PyTorch</span><span class="tech-tag">YOLOv5</span>
+            <span class="tech-tag">OpenCV</span><span class="tech-tag">CNN</span><span class="tech-tag">RNN / LSTM</span>
+            <span class="tech-tag">NumPy</span><span class="tech-tag">Pandas</span>
+          </div>
+        </div>
+
+        <div class="skill-box" data-cat="backend cloud">
+          <h3>⚙️ Engineering Practices</h3>
+          <div class="tag-row">
+            <span class="tech-tag">Agile / Scrum</span><span class="tech-tag">Debugging</span><span class="tech-tag">Deployment</span>
+            <span class="tech-tag">Query Optimization</span><span class="tech-tag">AI Applications</span>
+          </div>
+        </div>
+
+        <div class="skill-box" data-cat="ai backend">
+          <h3>🏆 Certifications & Leadership</h3>
+          <div class="tag-row">
+            <span class="tech-tag">Prompt Engineering</span><span class="tech-tag">Leadership & Communication</span>
+            <span class="tech-tag">Customer Focus</span><span class="tech-tag">Customer Solutions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Highlights -->
+    <section>
+      <div class="two-col">
+        <div class="info-card">
+          <div class="section-tag">Education</div>
+          <h3 style="font-size:1.25rem; margin-bottom:6px;">Bachelor's in Computer Science</h3>
+          <p style="color:var(--accent); font-family:var(--font-mono); font-size:0.85rem; margin-bottom:12px;">Class of 2026</p>
+          <p style="color:var(--text-muted); font-size:0.93rem;">
+            Relevant Coursework: Artificial Intelligence & Machine Learning (AI/ML), Operating Systems, Data Structures, Business Economics.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="section-tag">Why Hire Me</div>
+          <h3 style="font-size:1.25rem; margin-bottom:10px;">End-to-End Ownership</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">
+            From writing optimized SQL Server stored procedures and securing ASP.NET Core APIs with JWT, to crafting responsive Angular interfaces and deploying PyTorch/TensorFlow models—I take features cleanly from stakeholder idea to Docker/Jenkins production.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">05 / Get In Touch</div>
+          <h2 class="section-title">Let's Build Something Impactful</h2>
+        </div>
+        <p class="section-sub">Reach out directly via email, phone, or LinkedIn—I respond promptly to software engineering opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <a href="mailto:ashishchippada@gmail.com" class="contact-link-card">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-soft);">EMAIL</div>
+              <div style="font-weight:600;">ashishchippada@gmail.com</div>
+            </div>
+            <span style="color:var(--accent);">Send Email ↗</span>
+          </a>
+
+          <a href="tel:+17205858832" class="contact-link-card">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-soft);">PHONE</div>
+              <div style="font-weight:600;">+1 720 585 8832</div>
+            </div>
+            <span style="color:var(--accent);">Call Now ↗</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/ashish-chippada/" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-soft);">LINKEDIN</div>
+              <div style="font-weight:600;">linkedin.com/in/ashish-chippada</div>
+            </div>
+            <span style="color:var(--accent);">Connect ↗</span>
+          </a>
+
+          <a href="https://github.com/AshishsCH" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-soft);">GITHUB</div>
+              <div style="font-weight:600;">github.com/AshishsCH</div>
+            </div>
+            <span style="color:var(--accent);">View Code ↗</span>
+          </a>
+        </div>
+
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <h3 style="font-size:1.1rem;">Quick Message</h3>
+          <input class="form-input" id="msgName" placeholder="Your Name / Company" required />
+          <input class="form-input" id="msgEmail" type="email" placeholder="Your Email" required />
+          <textarea class="form-textarea" id="msgBody" rows="4" placeholder="Role details or message for Ashish..." required></textarea>
+          <button type="submit" class="btn-primary" style="justify-content:center;">Send Message via Email Client ✉</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Ashish Srisai Chippada · Lone Tree, CO · Built with clean HTML, CSS & Interactive JS
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="cmd-box">
+      <input class="cmd-input" id="cmdSearch" placeholder="Type a command or section (e.g., LinkedIn, Timetable, Email)..." />
+      <div class="cmd-list" id="cmdList">
+        <div class="cmd-item" onclick="jumpTo('#experience')"><span>Go to Experience (VervePOS)</span><span class="kbd">Section</span></div>
+        <div class="cmd-item" onclick="jumpTo('#timetable-showcase')"><span>Explore JNTU Timetable System</span><span class="kbd">Demo</span></div>
+        <div class="cmd-item" onclick="jumpTo('#projects')"><span>View AI & Computer Vision Projects</span><span class="kbd">Projects</span></div>
+        <div class="cmd-item" onclick="window.open('https://www.linkedin.com/in/ashish-chippada/', '_blank')"><span>Open LinkedIn Profile ↗</span><span class="kbd">Link</span></div>
+        <div class="cmd-item" onclick="window.open('https://crowdshield-ai.onrender.com', '_blank')"><span>Open CrowdShield AI Live App ↗</span><span class="kbd">Live</span></div>
+        <div class="cmd-item" onclick="window.open('https://github.com/AshishsCH/crackdetector', '_blank')"><span>Open Crack Detector GitHub ↗</span><span class="kbd">Repo</span></div>
+        <div class="cmd-item" onclick="copyText('ashishchippada@gmail.com', 'Email copied!'); closeCmd();"><span>Copy Email (ashishchippada@gmail.com)</span><span class="kbd">Copy</span></div>
+        <div class="cmd-item" onclick="copyText('+1 720 585 8832', 'Phone copied!'); closeCmd();"><span>Copy Phone (+1 720 585 8832)</span><span class="kbd">Copy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Typewriter Effect
+    const roles = [
+      "Full-Stack Engineer (C# · ASP.NET Core · Angular)",
+      "AI & Computer Vision Builder (PyTorch · YOLOv5 · OpenCV)",
+      "REST API & MS SQL Server Architect",
+      "AWS · Docker · Jenkins CI/CD Engineer"
+    ];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    const typeEl = document.getElementById("typewriter");
+
+    function typeLoop() {
+      const current = roles[rIdx];
+      typeEl.textContent = current.slice(0, cIdx) + "|";
+      if (!deleting && cIdx < current.length) {
+        cIdx++;
+        setTimeout(typeLoop, 45);
+      } else if (deleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(typeLoop, 25);
+      } else {
+        deleting = !deleting;
+        if (!deleting) rIdx = (rIdx + 1) % roles.length;
+        setTimeout(typeLoop, deleting ? 1500 : 300);
+      }
+    }
+    typeLoop();
+
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙" : "☀️";
+    });
+
+    // Mobile Nav
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navLinks = document.getElementById("navLinks");
+    mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Timetable Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Interactive JNTU Grid Controls
+    function updateGridHeader() {
+      const room = document.getElementById("ttRoom").value || "401";
+      const course = document.getElementById("ttCourse").value;
+      document.querySelectorAll(".room-ref").forEach(el => el.textContent = room);
+      document.getElementById("courseRef").textContent = course;
+    }
+
+    function runConflictCheck() {
+      const res = document.getElementById("conflictResult");
+      res.innerHTML = "<span>⚡ Checking faculty overlaps, room capacity, and lunch windows...</span>";
+      setTimeout(() => {
+        const room = document.getElementById("ttRoom").value || "401";
+        res.innerHTML = `<span>✅ <strong>0 Conflicts Found</strong> for Room ${room}! Rule-based AI verified 24 weekly slots across 4 faculty members (76% time saved).</span>`;
+      }, 450);
+    }
+
+    function inspectSlot(info) {
+      document.getElementById("conflictResult").innerHTML =
+        `<span>🔍 <strong>Selected Slot:</strong> ${info} · <em>No faculty or room collision detected.</em></span>`;
+    }
+
+    function filterSubjects() {
+      const q = document.getElementById("subjectFilter").value.toLowerCase();
+      document.querySelectorAll("#subjectsTable tbody tr").forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    }
+
+    // Interactive Swagger
+    function toggleSwagger(headEl) {
+      headEl.nextElementSibling.classList.toggle("open");
+    }
+    function execSwagger(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    // Skills Filter
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const f = pill.dataset.filter;
+        document.querySelectorAll(".skill-box").forEach(box => {
+          box.classList.remove("dimmed", "highlighted");
+          if (f === "all") return;
+          if (box.dataset.cat.includes(f)) box.classList.add("highlighted");
+          else box.classList.add("dimmed");
+        });
+      });
+    });
+
+    // Toast & Clipboard
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    // Contact Form
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("msgName").value;
+      const email = document.getElementById("msgEmail").value;
+      const body = document.getElementById("msgBody").value;
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
+      window.location.href = `mailto:ashishchippada@gmail.com?subject=${subject}&body=${mailBody}`;
+      showToast("Opening your email client...");
+    }
+
+    // Command Palette
+    const cmdModal = document.getElementById("cmdModal");
+    const cmdSearch = document.getElementById("cmdSearch");
+    function openCmd() {
+      cmdModal.classList.add("open");
+      cmdSearch.value = "";
+      cmdSearch.focus();
+      filterCmd();
+    }
+    function closeCmd() { cmdModal.classList.remove("open"); }
+    function jumpTo(id) {
+      closeCmd();
+      document.querySelector(id).scrollIntoView({ behavior: "smooth" });
+    }
+    function filterCmd() {
+      const q = cmdSearch.value.toLowerCase();
+      document.querySelectorAll(".cmd-item").forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    }
+    document.getElementById("cmdBtn").addEventListener("click", openCmd);
+    cmdSearch.addEventListener("input", filterCmd);
+    cmdModal.addEventListener("click", e => { if (e.target === cmdModal) closeCmd(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        cmdModal.classList.contains("open") ? closeCmd() : openCmd();
+      } else if (e.key === "Escape") {
+        closeCmd();
+      }
+    });
+  </script>
+</body>
+</html>
